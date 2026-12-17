@@ -1,0 +1,28 @@
+# Copy to ec2.tfvars and fill in your own values
+region         = "ap-south-1"
+ami_id         = "ami-XXXXXXXX"
+instance_type  = "t3.small"
+key_name       = "YOUR_KEY_PAIR"
+instance_count = 1
+volume-size    = 20
+vpc_id         = "vpc-XXXXXXXX"
+subnet_ids     = ["subnet-XXXXXXXX"]
+
+name        = "prometheus-stack"
+owner       = "your-name"
+environment = "dev"
+cost_center = "learning"
+application = "monitoring"
+
+create_ingress_cidr      = true
+ingress_cidr_from_port   = [22, 9090, 9100, 9093, 3000]
+ingress_cidr_to_port     = [22, 9090, 9100, 9093, 3000]
+ingress_cidr_protocol    = ["tcp", "tcp", "tcp", "tcp", "tcp"]
+ingress_cidr_block       = ["YOUR_IP/32", "YOUR_IP/32", "YOUR_IP/32", "YOUR_IP/32", "YOUR_IP/32"]
+ingress_cidr_description = ["SSH", "Prometheus", "Node-exporter", "Alert manager", "Grafana"]
+
+create_egress_cidr    = true
+egress_cidr_from_port = [0]
+egress_cidr_to_port   = [0]
+egress_cidr_protocol  = ["-1"]
+egress_cidr_block     = ["0.0.0.0/0"]
