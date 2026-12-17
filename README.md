@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ## Prometheus Observability Stack Using Docker 
 
 
@@ -8,3 +9,6 @@
 
 Refer [Setting Up Prometheus Observability Stack](https://devopscube.com/setup-prometheus-using-docker/) for the entire setup walkthrough.
 
+=======
+# prometheus-observability-stack
+>>>>>>> 01465bcbffa186302c67cef3982deb20c81d1271
